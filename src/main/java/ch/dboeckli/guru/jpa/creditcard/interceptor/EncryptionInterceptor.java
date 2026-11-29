@@ -14,11 +14,13 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class EncryptionInterceptor implements Interceptor {
 
+    private static final String CREDIT_CARD_NUMBER_PROPERTY = "creditCardNumber";
+
     @Override
     public boolean onLoad(Object entity, Object id, Object[] state, String[] propertyNames, Type[] types) {
         if (entity instanceof CreditCard) {
             for (int i = 0; i < propertyNames.length; i++) {
-                if ("creditCardNumber".equals(propertyNames[i])) {
+                if (CREDIT_CARD_NUMBER_PROPERTY.equals(propertyNames[i])) {
                     String encryptedValue = (String) state[i];
                     if (encryptedValue != null && !encryptedValue.isEmpty()) {
                         log.info("Decrypting credit card number: {}", encryptedValue);
@@ -37,7 +39,7 @@ public class EncryptionInterceptor implements Interceptor {
             throws CallbackException {
         if (entity instanceof CreditCard) {
             for (int i = 0; i < propertyNames.length; i++) {
-                if ("creditCardNumber".equals(propertyNames[i])) {
+                if (CREDIT_CARD_NUMBER_PROPERTY.equals(propertyNames[i])) {
                     String currentValue = (String) state[i];
                     if (currentValue != null && !currentValue.isEmpty()) {
                         log.info("Encrypting credit card number: {}", currentValue);
@@ -57,7 +59,7 @@ public class EncryptionInterceptor implements Interceptor {
         if (entity instanceof CreditCard) {
             boolean modified = false;
             for (int i = 0; i < propertyNames.length; i++) {
-                if ("creditCardNumber".equals(propertyNames[i])) {
+                if (CREDIT_CARD_NUMBER_PROPERTY.equals(propertyNames[i])) {
                     String currentValue = (String) currentState[i];
                     if (currentValue != null && !currentValue.isEmpty()) {
                         log.info("Encrypting credit card number: {}", currentValue);
