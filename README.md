@@ -1,5 +1,13 @@
 # Spring Data JPA Credit Card
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-credit-card/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-credit-card/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-credit-card&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-credit-card)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-credit-card&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-credit-card)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-credit-card&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-credit-card)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-credit-card&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-credit-card)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-credit-card&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-credit-card)
+
 A Spring Boot 4 (Java 25) demo project showing how to hook into the JPA entity lifecycle: a
 `CreditCard` entity is managed through Spring Data JPA while Entity Listeners, JPA Callbacks,
 Hibernate Interceptors and an `AttributeConverter` handle auditing and encryption of sensitive
@@ -206,7 +214,7 @@ provides MySQL.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -235,3 +243,8 @@ one) or start via `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2`.
 The sandbox mounts the repo via filesystem passthrough, which blocks symlinks — Spotless's `npm install`
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
